@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Hand Sign</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        #video { border: 2px solid #333; margin-top: 20px; }
+        #feedback { font-size: 1.2em; margin-top: 10px; }
+        #score { font-weight: bold; margin-top: 10px; }
+        #question { font-size: 1.3em; margin-top: 15px; }
+        #btn-question {font-size: 0.9em; color: darkgoldenrod;}
+    </style>
+</head>
+<body>
+    <h1>Quiz Hand Sign</h1>
+    <div id="question"></div>
+    <div id="options"></div>
+
+    <video id="video" width="320" height="240" autoplay></video>
+    <div id="feedback"></div>
+    <div id="score">Score : 0</div>
+
+    <script>
+        const video = document.getElementById('video');
+        const questionDiv = document.getElementById('question');
+        const optionsDiv = document.getElementById('options');
+        const feedbackDiv = document.getElementById('feedback');
+        const scoreDiv = document.getElementById('score');
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        // Charger les questions depuis Flask
+        let questions = {{ questions|tojson }};
+
+        // Afficher la question courante
+        function showQuestion(idx) {
+            const q = questions[idx];
+            questionDiv.innerText = `Question ${idx + 1}: ${q.question}`;
+            optionsDiv.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.id = "btn-question"
+                btn.innerText = `${String.fromCharCode(65+i)}. ${opt}`;
+                btn.disabled = true; // désactivé car on répond avec les mains
+                optionsDiv.appendChild(btn);
+            });
+            feedbackDiv.innerText = '';
+        }
+
+        // Accès webcam
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => { video.srcObject = stream; })
+            .catch(err => { console.error("Erreur webcam :", err); });
+
+        function captureFrame() {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            return canvas.toDataURL('image/jpeg');
+        }
+
+        // Envoyer l'image toutes les 1-2 secondes pour détecter le signe
+        setInterval(() => {
+            const imgData = captureFrame();
+
+            fetch("/detect_sign", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ image: imgData, question_idx: currentQuestion })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.predicted) {
+                    feedbackDiv.innerText = data.feedback;
+                    if (data.is_correct) score += 1;
+                    scoreDiv.innerText = `Score : ${score}`;
+
+                    // Passer à la question suivante après 2s
+                    setTimeout(() => {
+                        currentQuestion += 1;
+                        if (currentQuestion >= questions.length) {
+                            questionDiv.innerText = "Quiz terminé !";
+                            optionsDiv.innerHTML = '';
+                        } else {
+                            showQuestion(currentQuestion);
+                        }
+                    }, 2000);
+                } else if (data.feedback) {
+                    feedbackDiv.innerText = data.feedback;
+                }
+            });
+        }, 1500); // toutes les 1.5 secondes
+
+        // Afficher la première question
+        showQuestion(currentQuestion);
+    </script>
+</body>
+</html>

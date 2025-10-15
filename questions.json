@@ -1,0 +1,77 @@
+[
+  {
+    "question": "Quelle est la capitale du Togo ?",
+    "options": ["A. Lomé", "B. Accra", "C. Cotonou", "D. Ouagadougou"],
+    "answer": "A"
+  },
+  {
+    "question": "Quelle planète est connue comme la planète rouge ?",
+    "options": ["A. Vénus", "B. Mars", "C. Jupiter", "D. Saturne"],
+    "answer": "B"
+  },
+  {
+    "question": "Combien de continents y a-t-il sur Terre ?",
+    "options": ["A. 5", "B. 6", "C. 7", "D. 8"],
+    "answer": "C"
+  },
+  {
+    "question": "Quel animal est le plus rapide sur Terre ?",
+    "options": ["A. Guépard", "B. Lion", "C. Éléphant", "D. Tigre"],
+    "answer": "A"
+  },
+  {
+    "question": "Quelle est la langue officielle du Togo ?",
+    "options": ["A. Français", "B. Anglais", "C. Espagnol", "D. Allemand"],
+    "answer": "A"
+  },
+  {
+    "question": "Quel océan se trouve à l'ouest de l'Afrique ?",
+    "options": ["A. Atlantique", "B. Pacifique", "C. Indien", "D. Arctique"],
+    "answer": "A"
+  },
+  {
+    "question": "Quelle est la capitale de la France ?",
+    "options": ["A. Marseille", "B. Lyon", "C. Paris", "D. Nice"],
+    "answer": "C"
+  },
+  {
+    "question": "Combien y a-t-il de doigts sur une main ?",
+    "options": ["A. 4", "B. 5", "C. 6", "D. 3"],
+    "answer": "B"
+  },
+  {
+    "question": "Quel est le plus grand océan ?",
+    "options": ["A. Atlantique", "B. Indien", "C. Pacifique", "D. Arctique"],
+    "answer": "C"
+  },
+  {
+    "question": "Quelle est la couleur du soleil ?",
+    "options": ["A. Bleu", "B. Jaune", "C. Vert", "D. Rouge"],
+    "answer": "B"
+  },
+  {
+    "question": "Quelle est la monnaie du Togo ?",
+    "options": ["A. Dollar", "B. Franc CFA", "C. Euro", "D. Livre"],
+    "answer": "B"
+  },
+  {
+    "question": "Quel est l’animal symbole de la sagesse ?",
+    "options": ["A. Chouette", "B. Lion", "C. Tigre", "D. Éléphant"],
+    "answer": "A"
+  },
+  {
+    "question": "Quelle est la capitale du Japon ?",
+    "options": ["A. Tokyo", "B. Kyoto", "C. Osaka", "D. Nagoya"],
+    "answer": "A"
+  },
+  {
+    "question": "Quel est le plus grand pays du monde par superficie ?",
+    "options": ["A. USA", "B. Canada", "C. Russie", "D. Chine"],
+    "answer": "C"
+  },
+  {
+    "question": "Quel est le principal fleuve du Togo ?",
+    "options": ["A. Mono", "B. Niger", "C. Sénégal", "D. Congo"],
+    "answer": "A"
+  }
+]
